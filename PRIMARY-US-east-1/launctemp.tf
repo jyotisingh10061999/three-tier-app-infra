@@ -15,7 +15,7 @@ data "aws_ami" "amzlinux" {
   owners = [ "amazon" ]
   filter {
     name = "name"
-    values = [ "amzn2-ami-hvm-*-gp2" ]
+    values = [ "frontend-ami" ]
   }
              filter {
     name = "root-device-type"
@@ -39,7 +39,7 @@ resource "aws_launch_template" "frontend" {
   image_id = data.aws_ami.amzlinux.id
   instance_type = "t2.micro"
   vpc_security_group_ids = [aws_security_group.frontend-server-sg.id]
-  key_name = "us-east-1" #chnage the key 
+  key_name = "new-key" #chnage the key 
   #user_data = filebase64("${path.module}/frontend-lt.sh")
   #default_version = 1
   update_default_version = true
@@ -67,7 +67,7 @@ data "aws_ami" "amzlinux-backend" {
   owners = [ "amazon" ]
   filter {
     name = "name"
-    values = [ "amzn2-ami-hvm-*-gp2" ]
+    values = [ "backend-ami" ]
   }
              filter {
     name = "root-device-type"
@@ -92,7 +92,7 @@ resource "aws_launch_template" "backend" {
   
   instance_type = "t2.micro"
   vpc_security_group_ids = [aws_security_group.backend-server-sg.id]
-  key_name = "us-east-1" 
+  key_name = "new-key" 
   #user_data = filebase64("${path.module}/backend-lt.sh")
   #default_version = 1
   update_default_version = true
